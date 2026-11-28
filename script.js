@@ -1,179 +1,139 @@
-/* Your default image. Change the path to your own file (e.g. "me.png").
-   If the file isn't found, the meditating figure is shown instead. */
+
+/* Your default image */
 const PHOTO = "images/welcome.png";
 
-document.getElementById('aboutPhoto').src = "images/me.png";   // same image as the particle portrait
+document.getElementById('aboutPhoto').src = "images/me.png";
 
 const cv = document.getElementById('dots');
 const ctx = cv.getContext('2d');
 
 let P = [];
+let E = []; // Independent evaporation particles
+
 let W = 0;
 let H = 0;
+let SOURCE_COUNT = 0;
 
 const D = Math.min(window.devicePixelRatio || 1, 2);
 const M = { x: -999, y: -999 };
+
 let raf;
+
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* FIGURE SILHOUETTE */
-function silhouette(c) {
-  const g = c.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#171615');
-  g.addColorStop(.3, '#625c56');
-  g.addColorStop(.65, '#c2b8ad');
-  g.addColorStop(1, '#e4dcd2');
-
-  c.fillStyle = g;
-  c.strokeStyle = g;
-  c.lineCap = 'round';
-  c.lineJoin = 'round';
-
-  // HEAD / HAIR
-  c.beginPath();
-  c.ellipse(W*.5, H*.24, W*.105, H*.135, 0, 0, Math.PI*2);
-  c.fill();
-
-  c.beginPath();
-  c.ellipse(W*.5, H*.205, W*.12, H*.13, 0, Math.PI, Math.PI*2);
-  c.lineTo(W*.62, H*.30);
-  c.bezierCurveTo(W*.61, H*.15, W*.58, H*.08, W*.5, H*.075);
-  c.bezierCurveTo(W*.40, H*.08, W*.38, H*.16, W*.38, H*.30);
-  c.fill();
-
-  // NECK
-  c.fillRect(W*.465, H*.34, W*.07, H*.065);
-
-  // TORSO
-  c.beginPath();
-  c.moveTo(W*.43, H*.37);
-  c.bezierCurveTo(W*.34, H*.39, W*.32, H*.53, W*.31, H*.66);
-  c.lineTo(W*.69, H*.66);
-  c.bezierCurveTo(W*.68, H*.53, W*.66, H*.39, W*.57, H*.37);
-  c.closePath();
-  c.fill();
-
-  // LEFT ARM
-  c.beginPath();
-  c.moveTo(W*.39, H*.40);
-  c.bezierCurveTo(W*.34, H*.43, W*.31, H*.55, W*.27, H*.65);
-  c.bezierCurveTo(W*.25, H*.69, W*.20, H*.68, W*.17, H*.65);
-  c.lineWidth = W*.045;
-  c.stroke();
-
-  // RIGHT ARM
-  c.beginPath();
-  c.moveTo(W*.61, H*.40);
-  c.bezierCurveTo(W*.66, H*.43, W*.69, H*.55, W*.73, H*.65);
-  c.bezierCurveTo(W*.75, H*.69, W*.80, H*.68, W*.83, H*.65);
-  c.lineWidth = W*.045;
-  c.stroke();
-
-  // HANDS
-  c.beginPath();
-  c.arc(W*.17, H*.65, W*.028, 0, Math.PI*2);
-  c.fill();
-  c.beginPath();
-  c.arc(W*.83, H*.65, W*.028, 0, Math.PI*2);
-  c.fill();
-
-  // SEATED LEGS
-  c.beginPath();
-  c.moveTo(W*.36, H*.64);
-  c.bezierCurveTo(W*.25, H*.67, W*.12, H*.76, W*.20, H*.83);
-  c.bezierCurveTo(W*.29, H*.91, W*.43, H*.85, W*.50, H*.77);
-  c.bezierCurveTo(W*.57, H*.85, W*.71, H*.91, W*.80, H*.83);
-  c.bezierCurveTo(W*.88, H*.76, W*.75, H*.67, W*.64, H*.64);
-  c.bezierCurveTo(W*.58, H*.68, W*.53, H*.73, W*.50, H*.77);
-  c.bezierCurveTo(W*.46, H*.73, W*.42, H*.68, W*.36, H*.64);
-  c.fill();
-
-  c.beginPath();
-  c.ellipse(W*.5, H*.80, W*.30, H*.075, 0, 0, Math.PI*2);
-  c.fill();
-}
 
 /* PARTICLE SAMPLING */
 function sample(draw) {
   const o = document.createElement('canvas');
   o.width = W;
   o.height = H;
+
   const c = o.getContext('2d', { willReadFrequently: true });
 
   draw(c);
 
   let d;
+
   try {
     d = c.getImageData(0, 0, W, H).data;
   } catch (e) {
-    console.warn('Could not read the image. Open the page through a local server (e.g. VS Code Live Server).');
+    console.warn('Could not read the image. Open the page through a local server.');
     return;
   }
-  const s = Math.max(3, Math.round(W/190));
+
+  const s = Math.max(3, Math.round(W / 190));
 
   P = [];
+  E = [];
 
   for (let y = 0; y < H; y += s) {
     for (let x = 0; x < W; x += s) {
-      const i = (y*W + x)*4;
+      const i = (y * W + x) * 4;
 
-      if (d[i+3] < 120) continue;
-      if (d[i]*.3 + d[i+1]*.59 + d[i+2]*.11 > 236) continue;
+      if (d[i + 3] < 120) continue;
+
+      if (
+        d[i] * .3 +
+        d[i + 1] * .59 +
+        d[i + 2] * .11 > 236
+      ) continue;
 
       P.push({
-        hx: x + Math.random()*s,
-        hy: y + Math.random()*s,
-        x: Math.random()*W,
-        y: Math.random()*H,
+        hx: x + Math.random() * s,
+        hy: y + Math.random() * s,
+        x: Math.random() * W,
+        y: Math.random() * H,
         vx: 0,
         vy: 0,
-        r: s*(.22 + Math.random()*.2),
-        c: Math.random() < .035 ? '#a99b8d' : `rgb(${d[i]},${d[i+1]},${d[i+2]})`
+        r: s * (.22 + Math.random() * .2),
+        c: Math.random() < .035
+          ? '#a99b8d'
+          : `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`
       });
     }
   }
 
-  // FLOATING PARTICLES
+  // Remember which particles belong to the actual image
+  SOURCE_COUNT = P.length;
+
+  // ORIGINAL FLOATING PARTICLES
   for (let i = 0; i < 260; i++) {
     P.push({
-      hx: W*.5 + (Math.random()-.5)*W*.35,
-      hy: Math.random()*H*.20,
-      x: W*.5 + (Math.random()-.5)*W*.35,
-      y: Math.random()*H*.20,
+      hx: W * .5 + (Math.random() - .5) * W * .35,
+      hy: Math.random() * H * .20,
+      x: W * .5 + (Math.random() - .5) * W * .35,
+      y: Math.random() * H * .20,
       vx: 0,
       vy: 0,
-      r: Math.random()*1.3 + .3,
-      c: Math.random() < .2 ? '#a99b8d' : 'rgba(35,32,29,.45)',
+      r: Math.random() * 1.3 + .3,
+      c: Math.random() < .2
+        ? '#a99b8d'
+        : 'rgba(35,32,29,.45)',
       dust: true
     });
   }
 }
 
-/* draws an image into the sampling canvas, filling the area */
+
+/* DRAWS AN IMAGE INTO THE SAMPLING CANVAS */
 function drawPhoto(im) {
   return function (c) {
-    const k = Math.max(W/im.width, H/im.height);
-    const w = im.width*k;
-    const h = im.height*k;
-    c.drawImage(im, (W-w)/2, (H-h)/2, w, h);
+    const k = Math.max(W / im.width, H / im.height);
+    const w = im.width * k;
+    const h = im.height * k;
+
+    c.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
   };
 }
+
 
 /* BUILD CANVAS */
 function build() {
   const r = cv.getBoundingClientRect();
+
   W = Math.round(r.width);
   H = Math.round(r.height);
+
   if (!W || !H) return;
 
-  cv.width = W*D;
-  cv.height = H*D;
+  cv.width = W * D;
+  cv.height = H * D;
+
   ctx.setTransform(D, 0, 0, D, 0, 0);
 
   if (PHOTO) {
     const im = new Image();
-    im.onload = function () { sample(drawPhoto(im)); go(); };
-    im.onerror = function () { sample(silhouette); go(); };
+
+    im.onload = function () {
+      sample(drawPhoto(im));
+      go();
+    };
+
+    im.onerror = function () {
+      sample(silhouette);
+      go();
+    };
+
     im.src = PHOTO;
   } else {
     sample(silhouette);
@@ -181,85 +141,225 @@ function build() {
   }
 }
 
+
+/* CREATE NEW EVAPORATING PARTICLES */
+function emitEvaporation() {
+  if (!SOURCE_COUNT) return;
+
+  // Keep the number of extra particles under control
+  if (E.length > 450) return;
+
+  // Emit two new particles per animation frame
+  for (let i = 0; i < 2; i++) {
+
+    const source = P[Math.floor(Math.random() * SOURCE_COUNT)];
+
+    if (!source) continue;
+
+    // Give particles a slight outward direction
+    const dx = source.hx - W * .5;
+    const distance = Math.abs(dx) / (W * .5 || 1);
+
+    E.push({
+      x: source.hx + (Math.random() - .5) * 3,
+      y: source.hy + (Math.random() - .5) * 3,
+
+      vx: (dx / (W * .5 || 1)) * (.25 + Math.random() * 1.1)
+        + (Math.random() - .5) * .65,
+
+      vy: -(0.5 + Math.random() * 1.8),
+
+      r: .35 + Math.random() * 1.15,
+
+      c: source.c,
+
+      life: 0,
+      maxLife: 140 + Math.random() * 100,
+
+      alpha: .55 + Math.random() * .4
+    });
+  }
+}
+
+
 /* DRAW */
 function draw() {
   ctx.clearRect(0, 0, W, H);
+
+  // Original image particles
   P.forEach(function (p) {
+    ctx.globalAlpha = 1;
     ctx.fillStyle = p.c;
-    ctx.fillRect(p.x, p.y, p.r*2, p.r*2);
+    ctx.fillRect(p.x, p.y, p.r * 2, p.r * 2);
   });
+
+  // New evaporating particles
+  E.forEach(function (p) {
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.c;
+
+    ctx.fillRect(
+      p.x,
+      p.y,
+      p.r * 2,
+      p.r * 2
+    );
+  });
+
+  ctx.globalAlpha = 1;
 }
+
 
 /* ANIMATION */
 function go() {
   cancelAnimationFrame(raf);
 
+  E = [];
+
   if (still) {
-    P.forEach(function (p) { p.x = p.hx; p.y = p.hy; });
+    P.forEach(function (p) {
+      p.x = p.hx;
+      p.y = p.hy;
+    });
+
     draw();
     return;
   }
+
   loop();
 }
 
+
 function loop() {
+
+  /* ORIGINAL PARTICLE ANIMATION */
   P.forEach(function (p) {
     const dx = p.x - M.x;
     const dy = p.y - M.y;
-    const d2 = dx*dx + dy*dy;
+
+    const d2 = dx * dx + dy * dy;
 
     if (d2 < 2200) {
-      const f = (1 - d2/2200)*5;
+      const f = (1 - d2 / 2200) * 5;
       const d = Math.sqrt(d2) || 1;
-      p.vx += dx/d*f;
-      p.vy += dy/d*f;
+
+      p.vx += dx / d * f;
+      p.vy += dy / d * f;
     }
 
     const drift = p.dust ? .015 : .002;
-    p.vx += Math.sin(p.hy*.03 + performance.now()*.0004)*drift;
-    p.vy += Math.cos(p.hx*.03 + performance.now()*.0003)*drift;
 
-    p.vx = (p.vx + (p.hx - p.x)*.05)*.84;
-    p.vy = (p.vy + (p.hy - p.y)*.05)*.84;
+    p.vx += Math.sin(
+      p.hy * .03 + performance.now() * .0004
+    ) * drift;
+
+    p.vy += Math.cos(
+      p.hx * .03 + performance.now() * .0003
+    ) * drift;
+
+    p.vx = (p.vx + (p.hx - p.x) * .05) * .84;
+    p.vy = (p.vy + (p.hy - p.y) * .05) * .84;
 
     p.x += p.vx;
     p.y += p.vy;
   });
 
+
+  /* CONTINUOUS EVAPORATION */
+  emitEvaporation();
+
+
+  /* MOVE AND FADE EVAPORATING PARTICLES */
+  for (let i = E.length - 1; i >= 0; i--) {
+    const p = E[i];
+
+    p.life++;
+
+    // Move upwards
+    p.x += p.vx;
+    p.y += p.vy;
+
+    // Gentle sideways movement
+    p.vx += (Math.random() - .5) * .025;
+    p.vy -= .002;
+
+    // Gradually slow down
+    p.vx *= .995;
+    p.vy *= .997;
+
+    const progress = p.life / p.maxLife;
+
+    // Fade towards the end of its journey
+    p.alpha = .85 * Math.pow(
+      Math.max(0, 1 - progress),
+      1.5
+    );
+
+    // Remove particles once they disappear
+    if (
+      p.life >= p.maxLife ||
+      p.y < -10 ||
+      p.alpha < .01
+    ) {
+      E.splice(i, 1);
+    }
+  }
+
   draw();
+
   raf = requestAnimationFrame(loop);
 }
+
 
 /* POINTER INTERACTION */
 cv.addEventListener('pointermove', function (e) {
   const r = cv.getBoundingClientRect();
+
   M.x = e.clientX - r.left;
   M.y = e.clientY - r.top;
 });
-cv.addEventListener('pointerleave', function () { M.x = -999; M.y = -999; });
 
-/* PHOTO UPLOAD ("Try your photo") */
+cv.addEventListener('pointerleave', function () {
+  M.x = -999;
+  M.y = -999;
+});
+
+
+/* PHOTO UPLOAD */
 document.getElementById('pick').addEventListener('change', function (e) {
   const f = e.target.files[0];
+
   if (!f || !f.type.startsWith('image/')) return;
 
   const reader = new FileReader();
+
   reader.onload = function () {
     const image = new Image();
-    image.onload = function () { sample(drawPhoto(image)); go(); };
+
+    image.onload = function () {
+      sample(drawPhoto(image));
+      go();
+    };
+
     image.src = reader.result;
   };
+
   reader.readAsDataURL(f);
 });
 
+
 /* RESIZE */
 let resizeTimer;
+
 window.addEventListener('resize', function () {
   clearTimeout(resizeTimer);
+
   resizeTimer = setTimeout(build, 200);
 });
 
+
 build();
+
 
 /* SIDE PANELS: click a panel and it slides across to the right and stays there.
    Click it again to send it back. Click the black panel to send them all back. */
@@ -575,3 +675,59 @@ document.querySelectorAll('a[href="#work"]:not(.tab), a[href="#contact"]:not(.ta
   }
   (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(reset);
 })();
+
+const bgm = document.getElementById('bgm');
+const soundToggle = document.getElementById('sound-toggle');
+const soundLabel = soundToggle.querySelector('.sound-label');
+
+bgm.volume = 0.35;
+let userMuted = localStorage.getItem('bgm-muted') === '1';
+
+function setSoundUI(playing) {
+  soundToggle.classList.toggle('is-playing', playing);
+  soundToggle.setAttribute('aria-pressed', playing);
+  soundLabel.textContent = playing ? 'Pause sound' : 'Play sound';
+}
+
+function startMusic() {
+  return bgm.play().then(() => { setSoundUI(true); return true; })
+                   .catch(() => { setSoundUI(false); return false; });
+}
+
+soundToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (bgm.paused) {
+    userMuted = false;
+    localStorage.setItem('bgm-muted', '0');
+    startMusic();
+  } else {
+    userMuted = true;
+    localStorage.setItem('bgm-muted', '1');
+    bgm.pause();
+    setSoundUI(false);
+  }
+});
+
+// Try autoplay; if the browser blocks it, start on the first real interaction
+if (!userMuted) {
+  startMusic().then((ok) => {
+    if (ok) return;
+    const unlock = () => {
+      if (userMuted) return;
+      startMusic().then((started) => {
+        if (started) {
+          ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+            window.removeEventListener(ev, unlock));
+        }
+      });
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+      window.addEventListener(ev, unlock));
+  });
+}
+
+// Pause when the tab is hidden, resume when it's back
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) bgm.pause();
+  else if (!userMuted && bgm.paused) startMusic();
+});

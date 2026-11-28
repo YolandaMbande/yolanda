@@ -373,7 +373,7 @@
     white-space: nowrap;
     z-index: 4;
   }
-  .particle-stage:hover .photo-upload { opacity: .65; }
+  .particle-stage:hover .photo-upload { opacity: .35; }
 
   /* ---------- contact page ---------- */
 .contact {
@@ -1280,3 +1280,26 @@
   .tab { flex-direction: row; gap: 8px; }
   .particle-stage { height: 70vh; }
 }
+
+.sound-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 14px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 0px solid #111;
+  border-radius: 999px;
+  background: transparent;
+  color: #111;
+  font: 500 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.sound-toggle:hover { background: #111; color: #f8f6f2; }
+.sound-dot { width: 8px; height: 8px; border-radius: 50%; background: #111; }
+.sound-toggle:hover .sound-dot { background: #f8f6f2; }
+.sound-toggle.is-playing .sound-dot { animation: sound-pulse 1.6s ease-in-out infinite; }
+@keyframes sound-pulse { 50% { transform: scale(1.6); opacity: 0.5; } }

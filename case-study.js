@@ -13,7 +13,8 @@
   const ICON_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
   const ICON_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>';
   const ICON_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
-
+  const ICON_GLOBE = '<svg class="cs-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+  const ICON_GITHUB = '<svg class="cs-ico cs-ico--gh" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
   /* Replace the image paths with your own screenshots.
      Image 1 = main project image.
      Images 2 and 3 = side-by-side images beneath What I did. */
@@ -74,22 +75,32 @@
       ]
     },
 
-    'link-card': {
-      desc: 'A personal link hub bringing social profiles and useful online destinations together in one place. Currently a work in progress.',
-      tagline: 'Everything in one place.',
-      role: 'In progress',
-      stack: '',
-      live: '',
-      code: '',
+    'stokvel-manager': {
+      desc: 'A browser-based tool for the person who runs a stokvel. It shows who has paid this month, who is late, and whose turn it is to receive the pot, and it sends WhatsApp reminders in one tap.',
+      tagline: 'Everyone paid? Whose turn is it?',
+      role: 'Product design & development',
+      stack: 'HTML5, CSS3, JavaScript, Local Storage, Figma',
+      live: 'https://stokvel-manager.vercel.app/',
+      code: 'https://github.com/YolandaMbande/stokvel-manager',
       sections: [
-        { h: 'Overview', p: 'Link Card is an in-progress personal website designed to bring important links and online profiles together through one simple page.' },
-        { h: 'The direction', p: 'The goal is to create a compact, visually engaging alternative to sharing multiple separate profile links.' },
-        { h: 'What I did', p: 'The project is still being developed. I am refining its layout, visual identity and interactions before considering it complete.' }
+        { h: 'Overview', p: 'Stokvel Manager is a mobile-first web app for running a monthly savings circle. Every member pays a fixed amount each month, and the whole pot goes to one member in turn. The organiser sets up the group once, then records payments and sees the month at a glance.' },
+        { h: 'The problem', p: 'The person running a stokvel usually holds everything in their head, a notebook or a chat thread: who paid, who paid half, who is late, and whose month it is. I wanted to design a tool that answers those questions on one screen, for one organiser, without members needing accounts.' },
+        { h: 'What I did', p: 'I designed the four main screens in Figma first, covering the home overview, contributions, payout order and member detail, then built the app in plain HTML, CSS and JavaScript. It handles group setup, full and part payments, automatic late detection from the due day, a rotating payout order, and a payout-sent toggle. Everything is saved in the browser, and a sample group lets anyone try it with one tap.' },
+        { h: 'Decisions', p: 'Every status is written as a word as well as a colour, so a late payment is never shown by red alone. Part payments are supported because members do not always pay in full. The payout order has its own screen because it is the thing groups argue about. Reminders open WhatsApp with the message already written, because that is where the group already is.' }
+      ],
+      highlights: [
+        'Designed the screens in Figma before building them',
+        'Built group setup with a custom payout order and due day',
+        'Tracked full and part payments with automatic late detection',
+        'Created a rotating payout schedule with received, this month and upcoming states',
+        'Added pre-written WhatsApp reminders',
+        'Included a one-tap sample group so the app can be tried instantly'
       ],
       images: [
-        { src: 'images/link-card-mai.png', alt: 'Link Card current design', caption: 'The Link Card project in progress.' },
-        { src: 'images/link-card-02.png', alt: 'Link Card additional screen' },
-        { src: 'images/link-card-03.png', alt: 'Link Card additional screen' }
+        { src: 'images/stokvel-home.jpg', alt: 'Stokvel Manager home screen showing the monthly pot, progress and members who still owe', caption: 'The home screen: the pot, this month\'s payout and who still owes.' },
+        { src: 'images/ubuntu_savers_showcase.gif', alt: 'List of all members with paid, late and part paid labels', caption: 'Every member and their status for the month.' },
+        { src: 'images/stokvel-02.jpg', alt: 'Payout order across the cycle with the current month highlighted', caption: 'The full payout rotation.' },
+        { src: 'images/stokvel-home.jpg', alt: 'One member\'s last five months with reminder and mark as paid buttons', caption: 'Member detail: history, reminder and mark as paid.' }
       ]
     },
 
@@ -116,8 +127,7 @@
       ],
       images: [
         { src: 'images/block-jewel-main.png', alt: 'Block Jewel game board', caption: 'The Block Jewel puzzle board.' },
-        { src: 'images/block-jewel-02.png', alt: 'Block Jewel additional screen' },
-        { src: 'images/block-jewel-03.png', alt: 'Block Jewel additional screen' }
+        
       ]
     },
 
@@ -125,7 +135,8 @@
       desc: 'A responsive event booking and management platform designed to help organisers manage events while allowing attendees to discover and book them.',
       tagline: 'Making event booking simpler.',
       role: 'Web application development',
-      stack: 'PHP, Laravel, MySQL, HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, Vite',
+      stack: 'Node.js, Express.js, REST API, MySQL (TiDB Cloud), JWT, bcrypt, PayFast Sandbox, HTML5, CSS3, JavaScript, Render',
+      live: 'https://easybooking-1.onrender.com/#/',
       code: 'https://github.com/YolandaMbande/easybooking',
       sections: [
         { h: 'Overview', p: 'EasyBooking is an event booking and management platform that brings event discovery, registration and organiser management into one application. It is designed to provide a straightforward booking experience across desktop and mobile devices.' },
@@ -142,9 +153,9 @@
         'Combined Bootstrap and Tailwind CSS for the interface'
       ],
       images: [
-        { src: 'images/easybooking-main.png', alt: 'EasyBooking main interface', caption: 'The EasyBooking application.' },
-        { src: 'images/easybooking-02.png', alt: 'EasyBooking additional screen' },
-        { src: 'images/easybooking-03.png', alt: 'EasyBooking additional screen' }
+        { src: 'images/easybooking-main.jpeg', alt: 'EasyBooking main interface', caption: 'The EasyBooking application.' },
+        { src: 'images/easybooking-02.gif', alt: 'EasyBooking additional screen' },
+        { src: 'images/easybooking-01.gif', alt: 'EasyBooking additional screen' }
       ]
     },
 
@@ -418,8 +429,8 @@
     }
 
     html += '<div class="cs-links">' +
-      (p.live ? '<a class="cs-link" href="' + esc(p.live) + '" target="_blank" rel="noopener noreferrer">Visit the live site ' + ICON_UP + '</a>' : '') +
-      (p.code ? '<a class="cs-link" href="' + esc(p.code) + '" target="_blank" rel="noopener noreferrer">View the code on GitHub ' + ICON_UP + '</a>' : '') +
+      (p.live ? '<a class="cs-link" href="' + esc(p.live) + '" target="_blank" rel="noopener noreferrer">' + ICON_GLOBE + 'Visit the live site ' + ICON_UP + '</a>' : '') +
+      (p.code ? '<a class="cs-link" href="' + esc(p.code) + '" target="_blank" rel="noopener noreferrer">' + ICON_GITHUB + 'View the code on GitHub ' + ICON_UP + '</a>' : '') +
       '</div>';
 
     if (projects.length > 1) {

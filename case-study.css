@@ -114,7 +114,8 @@
 }
 .cs-link svg { width: 1.1em; height: 1.1em; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .cs-link:hover svg, .cs-link:focus-visible svg { transform: translate(3px, -3px); }
-
+.cs-link .cs-ico { width: 1.1em; height: 1.1em; margin-right: .55em; vertical-align: -.18em; flex: none; }
+.cs-link .cs-ico--gh { fill: currentColor; stroke: none; }
 /* next project */
 .cs-next {
   display: block;
