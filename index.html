@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,8 +12,26 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="case-study.css">
 <link rel="stylesheet" href="guestbook.css">
+<link rel="stylesheet" href="loader.css">
+<noscript>
+  <style>
+    .loader { display: none; }
+    html.is-loading .hero .intro,
+    html.is-loading .hero .particle-stage { opacity: 1; transform: none; }
+  </style>
+</noscript>
 </head>
 <body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <img class="loader-img" id="loaderImg" src="images/welcome.png" alt="" draggable="false">
+    <div class="loader-ui">
+      <p class="loader-note" id="visitorNote" aria-live="polite"></p>
+      <div class="loader-bar"><i id="loaderBar"></i></div>
+    </div>
+  </div>
+
   <div class="frame">
 
     <nav class="tabs" id="tabsLeft" aria-label="Sections">
@@ -237,6 +255,8 @@
   <span class="sound-dot"></span>
   <span class="sound-label">Play sound</span>
 </button>
+<script src="loader.js"></script>
+<script src="visitor.js"></script>
 <script src="script.js"></script>
 <script src="case-study.js"></script>
 

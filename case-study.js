@@ -42,30 +42,31 @@
         'Designed a responsive conversational interface'
       ],
       images: [
-        { src: 'images/unsaid-main.jpeg', alt: 'Unsaid main interface', caption: 'The Unsaid conversational interface.' },
-        { src: 'images/unsaid-02.jpeg', alt: 'Unsaid additional screen' },
+        { src: 'images/unsaid-main.png', alt: 'Unsaid main interface', caption: 'The Unsaid conversational interface.' },
+        { src: 'images/unsaid-02.png', alt: 'Unsaid additional screen' },
         { src: 'images/unsaid.jpeg', alt: 'Unsaid additional screen' }
       ]
     },
 
     'nestashots': {
-      desc: 'A responsive photography portfolio and booking website showcasing photography services, galleries, packages, testimonials and booking enquiries.',
+      desc: 'A responsive photography website designed and built for a working photographer, bringing galleries, packages, pricing, client collections and booking enquiries into one place.',
       tagline: 'A space for every moment worth capturing.',
-      role: 'Web design & development',
+      role: 'Design & front-end development, end to end',
       stack: 'HTML5, CSS3, JavaScript, Webpack, Font Awesome, Google Fonts',
       live: 'https://yolandambande.github.io/nestashots/',
       code: 'https://github.com/YolandaMbande/nestashots',
       sections: [
-        { h: 'Overview', p: 'Nestashots is a photography website built to showcase photography services and make it easier for potential clients to explore galleries and enquire about bookings. It brings the photographer profile, services, packages and contact information together in one responsive experience.' },
-        { h: 'The problem', p: 'A photography business needs more than a collection of pictures. Visitors need to understand what services are offered, see examples of previous work and know how to make an enquiry. The website brings these elements together in one place.' },
-        { h: 'What I did', p: 'I developed the website structure and responsive interface, including the homepage, photographer profile, service and package sections, individual photography galleries, testimonials and booking enquiries. I also incorporated contact information, social links and video content, using Webpack to manage the development and production build process.' },
-        { h: 'Decisions', p: 'Photography is the focus of the experience, so the design gives galleries and visual content room to stand out. I organised the website around the information a potential client would need when exploring services and deciding whether to enquire.' }
+        { h: 'Overview', p: 'Nestashots is a live website for a working photographer, built so potential clients can see the work, understand the packages and enquire without leaving the site. It covers weddings, birthdays and other events, with a photographer profile, galleries, pricing, a client archive, testimonials and a contact page.' },
+        { h: 'The problem', p: 'Photography is chosen on trust and feel. Clients want to see real work first, then find out what it costs and how to book. That information is often scattered across social media and message threads, so I wanted one site that answers those questions in the order a client would ask them.' },
+        { h: 'What I did', p: 'I designed the site from scratch and built it with HTML, CSS and JavaScript, using Webpack for the build process. That included the homepage, an about page, separate galleries and package pages for weddings and birthdays, an investment page for pricing, a client archive of past collections, a testimonials page and a contact page. I shared one navigation bar and common gallery and package stylesheets across the pages so the site stays consistent and easy to extend, and designed every page to work on phones as well as desktop.' },
+        { h: 'Decisions', p: 'I looked at South African photographers for inspiration rather than international portfolio sites, because the events and the clients are different. The galleries use large images with very little text so the photography does the talking. The navigation follows the questions a client asks: the work, the cost, past clients, kind words and how to get in touch. I also replaced the contact form on the homepage with a clear Book your date button, so enquiring takes one step.' }
       ],
       highlights: [
-        'Built a responsive multi-page photography website',
-        'Created individual galleries for different photography services',
-        'Added photography packages, testimonials and service information',
-        'Included booking enquiries and contact information',
+        'Designed and built the whole site end to end for a working photographer',
+        'Created separate galleries and package pages for weddings and birthdays',
+        'Built an investment page that presents pricing clearly',
+        'Added a client archive showing collections from past clients',
+        'Used a shared navigation bar, photo-led heroes and common stylesheets across pages',
         'Used Webpack for development and production builds'
       ],
       images: [

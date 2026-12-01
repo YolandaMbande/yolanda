@@ -1,0 +1,131 @@
+/* =========================================
+   LOADING SCREEN
+   The welcome image sits in the middle while
+   the site loads, then flies into its place
+   on the welcome page.
+========================================= */
+
+/* while loading, the welcome page content waits (invisible) */
+html.is-loading .hero .intro,
+html.is-loading .hero .particle-stage {
+  opacity: 0;
+}
+
+.hero .intro {
+  transition: opacity .9s ease .1s, transform .9s cubic-bezier(.2,.8,.2,1) .1s;
+}
+
+html.is-loading .hero .intro {
+  transform: translateY(18px);
+}
+
+.hero .particle-stage {
+  transition: opacity .6s ease;
+}
+
+
+/* ---------- overlay ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  overflow: hidden;
+  transition: background .9s ease;
+}
+
+.loader.reveal {
+  background: transparent;
+  pointer-events: none;
+}
+
+
+/* ---------- the image ---------- */
+.loader-img {
+  position: fixed;
+  display: block;
+  object-fit: cover;
+  mix-blend-mode: multiply;   /* white around the image disappears into the page colour */
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    left   1.1s cubic-bezier(.65, 0, .2, 1),
+    top    1.1s cubic-bezier(.65, 0, .2, 1),
+    width  1.1s cubic-bezier(.65, 0, .2, 1),
+    height 1.1s cubic-bezier(.65, 0, .2, 1),
+    opacity .4s ease;
+}
+
+.loader-img.gone {
+  opacity: 0 !important;
+  transition: opacity .9s ease;
+}
+
+
+/* ---------- progress ---------- */
+.loader-ui {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(28px, 7vh, 70px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  transition: opacity .4s ease;
+}
+
+.loader.finishing .loader-ui {
+  opacity: 0;
+}
+
+.loader-note {
+  min-height: 3em;
+  max-width: min(88vw, 26em);
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px, 1.7vw, 28px);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.loader-note.show {
+  opacity: 1;
+  transform: none;
+}
+
+
+.loader-bar {
+  width: clamp(120px, 14vw, 200px);
+  height: 1px;
+  background: rgba(17, 17, 17, .18);
+  overflow: hidden;
+}
+
+.loader-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .loader-img,
+  .hero .intro,
+  .hero .particle-stage {
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}
