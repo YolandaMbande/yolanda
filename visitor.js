@@ -130,9 +130,9 @@
 
     let km = distanceKm(HOME.lat, HOME.lon, geo.lat, geo.lon);
 
-    // very close
-    if (km < 30) {
-      show('You’re viewing this on ' + dev + ', practically next door to me.');
+    // really close: no number to count up to
+    if (km < 5) {
+      show('You’re viewing this on ' + dev + ', less than 5 km away from me.');
       ready();
       return;
     }
