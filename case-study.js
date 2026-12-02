@@ -15,9 +15,7 @@
   const ICON_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   const ICON_GLOBE = '<svg class="cs-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
   const ICON_GITHUB = '<svg class="cs-ico cs-ico--gh" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
-  /* Replace the image paths with your own screenshots.
-     Image 1 = main project image.
-     Images 2 and 3 = side-by-side images beneath What I did. */
+  
 
   const EXTRA = {
 
@@ -43,8 +41,8 @@
       ],
       images: [
         { src: 'images/unsaid-main.png', alt: 'Unsaid main interface', caption: 'The Unsaid conversational interface.' },
-        { src: 'images/unsaid-02.png', alt: 'Unsaid additional screen' },
-        { src: 'images/unsaid.jpeg', alt: 'Unsaid additional screen' }
+        { src: 'images/unsaid-02.png',  caption: 'Conversation Interface — A closer look at the AI-powered messaging experience.' },
+        { src: 'images/unsaid.png',  caption: 'Voice Call Interface — Exploring the companions voice interaction experience.' }
       ]
     },
 
@@ -71,8 +69,8 @@
       ],
       images: [
         { src: 'images/nestashots-02.png', alt: 'Nestashots homepage', caption: 'The Nestashots photography website.' },
-        { src: 'images/nestashots-main.png', alt: 'Nestashots additional screen' },
-        { src: 'images/nestashots-03.png', alt: 'Nestashots additional screen' }
+        { src: 'images/nestashots-main.png', caption: 'Team Introduction — Meet the people behind Nestashots and the creative vision that brings every story to life.' },
+        { src: 'images/nestashots-03.png', caption: 'Photography Galleries — A curated collection of weddings, cultural celebrations and moments worth remembering.' }
       ]
     },
 
@@ -154,10 +152,12 @@
         'Combined Bootstrap and Tailwind CSS for the interface'
       ],
       images: [
-        { src: 'images/easybooking-main.jpeg', alt: 'EasyBooking main interface', caption: 'The EasyBooking application.' },
-        { src: 'images/easybooking-02.gif', alt: 'EasyBooking additional screen' },
-        { src: 'images/easybooking-01.gif', alt: 'EasyBooking additional screen' }
-      ]
+      { src: 'images/easybooking-main.png', alt: 'EasyBooking main interface', caption: 'A central hub for discovering and managing events.' },
+      { src: 'images/event-filtering.png', alt: 'Event filtering interface', caption: 'Finding events through search and filtering options.' },
+      { src: 'images/event-details.png', alt: 'Event details page', caption: 'A detailed overview of an event and its information.' },
+      { src: 'images/event-creation.png', alt: 'Event creation interface', caption: 'Creating and publishing events on the platform.' },
+      { src: 'images/events-dashboard.png', alt: 'Event management dashboard', caption: 'An organised dashboard for managing event activity.' }
+    ]
     },
 
     'what-now': {
@@ -184,7 +184,7 @@
       images: [
         { src: 'images/what-now-main.png', alt: 'WHAT NOW homepage', caption: 'The WHAT NOW? life-admin guide.' },
         { src: 'images/what-now-02.png', alt: 'WHAT NOW additional screen' },
-        { src: 'images/what-now-03.png', alt: 'WHAT NOW additional screen' }
+        { src: 'images/what-now-01.png', alt: 'WHAT NOW additional screen' }
       ]
     },
 
@@ -210,9 +210,9 @@
         'Kept the application entirely client-side'
       ],
       images: [
-        { src: 'images/just-today-main.png', alt: 'Just Today daily tracker', caption: 'The Just Today daily view.' },
-        { src: 'images/just-today-main.png', alt: 'Just Today additional screen' },
-        { src: 'images/just-today.png', alt: 'Just Today additional screen' }
+        { src: 'images/just-today-main.png', alt: 'Just Today daily tracker', caption: 'A focused daily view for keeping track of what matters.' },
+        { src: 'images/just-today-calendar.png', alt: 'Just Today calendar', caption: 'A calendar overview for organising and reviewing daily progress.' },
+        { src: 'images/just-today-habits-page.png', alt: 'Just Today habits page', caption: 'Building consistency through simple habit tracking.' }
       ]
     },
 
@@ -238,10 +238,8 @@
         'Added syntax issue detection and visual rule states'
       ],
       images: [
-        { src: 'images/cascade-inspector-main.jpeg', alt: 'Cascade Inspector workspace', caption: 'The Cascade Inspector debugging workspace.' },
-        { src: 'images/cascade-inspector-02.png', alt: 'Cascade Inspector additional screen' },
-        { src: 'images/cascade-inspector-03.png', alt: 'Cascade Inspector additional screen' }
-      ]
+        { src: 'images/cascade-inspector-main.png', alt: 'Cascade Inspector workspace', caption: 'The Cascade Inspector debugging workspace.' },
+       ]
     },
 
     'home-sweet-hound': {
@@ -266,9 +264,9 @@
         'Linked directly to official Cape of Good Hope SPCA resources'
       ],
       images: [
-        { src: 'images/home-sweet-hound-main.png', alt: 'Home Sweet Hound homepage', caption: 'The Home Sweet Hound adoption guide.' },
-        { src: 'images/home-sweet-hound-02.png', alt: 'Home Sweet Hound additional screen' },
-        { src: 'images/home-sweet-hound-03.png', alt: 'Home Sweet Hound additional screen' }
+        { src: 'images/home-sweet-hound-main.png', alt: 'Home Sweet Hound homepage', caption: 'A welcoming guide to finding and adopting a dog.' },
+        { src: 'images/home-sweet-hound-budget-planner.png', alt: 'Home Sweet Hound budget planner', caption: 'Planning and estimating the costs of welcoming a dog home.' },
+        { src: 'images/home-sweet-hound-adoption-protocol.png', alt: 'Home Sweet Hound adoption protocol', caption: 'Understanding the steps and requirements of the adoption process.' }
       ]
     }
   };
@@ -356,10 +354,11 @@
   /* ---------- image builder ---------- */
 
   function figure(img, n, compact) {
-    const caption = compact ? '' :
-      '<figcaption><span class="cs-n">' + pad(n) + '</span><span class="cs-cap">' + esc(img.caption || '') + '</span><button class="cs-enlarge" type="button" hidden>Enlarge image</button></figcaption>';
-
-    const enlarge = compact ?
+   const caption = compact
+  ? '<figcaption><span class="cs-cap">' + esc(img.caption || '') + '</span></figcaption>'
+  : '<figcaption><span class="cs-n">' + pad(n) + '</span><span class="cs-cap">' + esc(img.caption || '') + '</span><button class="cs-enlarge" type="button" hidden>Enlarge image</button></figcaption>';
+    
+  const enlarge = compact ?
       '<button class="cs-enlarge cs-enlarge--overlay" type="button" hidden>Enlarge</button>' : '';
 
     return '<figure class="cs-fig' + (compact ? ' cs-fig--tile' : '') + '">' +
@@ -413,12 +412,12 @@
       html += '<h2 class="cs-h">' + esc(s.h) + '</h2><p class="cs-p">' + esc(s.p) + '</p>';
 
       if (k === whatDidIndex) {
-        html += gallery(imgs.slice(1, 3));
+        html += gallery(imgs.slice(1));
       }
     });
 
     if (whatDidIndex === -1) {
-      html += gallery(imgs.slice(1, 3));
+      html += gallery(imgs.slice(1));
     }
 
     if (p.highlights && p.highlights.length) {
