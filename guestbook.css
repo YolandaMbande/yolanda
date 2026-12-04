@@ -32,25 +32,55 @@
 
 /* ---------- postcard ---------- */
 .gb-card {
+  --b: 6px;   /* size of the bubbles on the edge: bigger number = bigger bubbles */
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   aspect-ratio: 3 / 2;
   min-height: 150px;
   background: var(--card-bg, #fff);
-  border: 1px solid var(--ink);
-  box-shadow: 5px 5px 0 rgba(17,17,17,.08);
   min-width: 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--b)) calc(100% - 2 * var(--b)) no-repeat,
+    radial-gradient(circle, #000 calc(var(--b) - .5px), #0000 var(--b)) 0 0 / calc(2 * var(--b)) calc(2 * var(--b)) round no-repeat,
+    radial-gradient(circle, #000 calc(var(--b) - .5px), #0000 var(--b)) 0 100% / calc(2 * var(--b)) calc(2 * var(--b)) round no-repeat,
+    radial-gradient(circle, #000 calc(var(--b) - .5px), #0000 var(--b)) 0 0 / calc(2 * var(--b)) calc(2 * var(--b)) no-repeat round,
+    radial-gradient(circle, #000 calc(var(--b) - .5px), #0000 var(--b)) 100% 0 / calc(2 * var(--b)) calc(2 * var(--b)) no-repeat round;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--b)) calc(100% - 2 * var(--b)) no-repeat,
+    radial-gradient(circle, #000 calc(var(--b) - .5px), #0000 var(--b)) 0 0 / calc(2 * var(--b)) calc(2 * var(--b)) round no-repeat,
+    radial-gradient(circle, #000 calc(var(--b) - .5px), #0000 var(--b)) 0 100% / calc(2 * var(--b)) calc(2 * var(--b)) round no-repeat,
+    radial-gradient(circle, #000 calc(var(--b) - .5px), #0000 var(--b)) 0 0 / calc(2 * var(--b)) calc(2 * var(--b)) no-repeat round,
+    radial-gradient(circle, #000 calc(var(--b) - .5px), #0000 var(--b)) 100% 0 / calc(2 * var(--b)) calc(2 * var(--b)) no-repeat round;
+}
+
+/* ---------- hint on the board ---------- */
+.gb-board::after {
+  content: "double click for a surprise!!";
+  position: absolute;
+  top: clamp(8px, 1vw, 16px);
+  left: 0;
+  right: 0;
+  z-index: 0;
+  text-align: center;
+  color: var(--muted);
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(11px, .9vw, 14px);
+  letter-spacing: .04em;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .gb-card::before {
   content: "";
   position: absolute;
-  top: 4px;
-  left: 4px;
-  right: 4px;
-  bottom: 4px;
-  border: 1px solid rgba(17,17,17,.25);
+  top: calc(var(--b) + 2px);
+  left: calc(var(--b) + 2px);
+  right: calc(var(--b) + 2px);
+  bottom: calc(var(--b) + 2px);
+  border: 1px solid rgba(17,17,17,.3);
   pointer-events: none;
 }
 
@@ -129,6 +159,29 @@
 .gb-line small {
   color: var(--muted);
   font-size: inherit;
+}
+
+/* ---------- postcard doodle ---------- */
+.gb-board .gb-msg {
+  position: relative;
+  padding-bottom: clamp(52px, 4.6vw, 68px);
+}
+
+.gb-art {
+  position: absolute;
+  left: clamp(12px, 1.2vw, 20px);
+  bottom: clamp(10px, 1vw, 16px);
+  width: clamp(30px, 2.8vw, 44px);
+  aspect-ratio: 1;
+  color: var(--ink);
+  opacity: .55;
+  pointer-events: none;
+}
+
+.gb-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* ---------- composer ---------- */
@@ -238,12 +291,6 @@
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
 }
 
-/* ---------- postcard colours (cycles every 5 cards) ---------- */
-.gb-board .gb-card:nth-child(5n + 1) { --card-bg: #fde7e2; } /* blush  */
-.gb-board .gb-card:nth-child(5n + 2) { --card-bg: #e4efe2; } /* sage   */
-.gb-board .gb-card:nth-child(5n + 3) { --card-bg: #e3ebf7; } /* sky    */
-.gb-board .gb-card:nth-child(5n + 4) { --card-bg: #fcf1d2; } /* butter */
-.gb-board .gb-card:nth-child(5n + 5) { --card-bg: #efe5f4; } /* lilac  */
 
 @media (hover: hover) and (pointer: fine) {
   .gb-board .gb-card:hover {
@@ -262,7 +309,7 @@
 
 .gb-pin {
   position: absolute;
-  top: -7px;
+  top: 4px;
   left: 50%;
   width: 12px;
   height: 12px;
@@ -614,7 +661,7 @@
   width: 24px;
   height: 24px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 80%;
   background: var(--ink);
   color: #fff;
   font: 500 16px/1 "DM Sans", system-ui, sans-serif;
@@ -630,4 +677,61 @@
 .gb-x:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+/* ---------- postcard back (when flipped) ---------- */
+.gb-back {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 18px);
+  padding: calc(var(--b) + 12px);
+}
+
+.gb-board .gb-card.flipped .gb-msg,
+.gb-board .gb-card.flipped .gb-side,
+.gb-board .gb-card.flipped .gb-pm {
+  visibility: hidden;
+}
+
+.gb-board .gb-card.flipped .gb-back {
+  display: flex;
+}
+
+.gb-back-art {
+  flex: 0 0 clamp(44px, 4.6vw, 72px);
+  aspect-ratio: 1;
+  color: var(--ink);
+  opacity: .6;
+}
+
+.gb-back-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gb-back-text {
+  min-width: 0;
+  padding-left: clamp(10px, 1.2vw, 18px);
+  border-left: 1px solid rgba(17,17,17,.25);
+}
+
+.gb-back-text small {
+  display: block;
+  margin-bottom: .5em;
+  color: var(--muted);
+  font-size: clamp(9px, .7vw, 12px);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.gb-back-text p {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(12px, .95vw, 15px);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }

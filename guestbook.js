@@ -9,6 +9,50 @@
   const SUPABASE_URL = 'https://igceyluuavulmbpamkgy.supabase.co';   // e.g. 'https://abcdxyz.supabase.co'
   const SUPABASE_KEY = 'sb_publishable_t82p9jFqqw_E9L24TR4vmg_j3uRHjgD';   // the public "anon" / "publishable" key (safe in the browser, the table rules protect it)
 
+    const MAX_FLOW = 6;   // how many (newest) cards are laid out normally and set the board's size. Every card after these is stacked on top inside the board instead of making it taller.
+
+  /* postcard colours: add or remove any you like, a card's colour never changes once it's pinned */
+  const PALETTE = [
+    '#fde7e2',   // blush
+    '#e4efe2',   // sage
+    '#e3ebf7',   // sky
+    '#fcf1d2',   // butter
+    '#efe5f4',   // lilac
+    '#fde4ef',   // rose
+    '#dff3ee',   // mint
+    '#fde8d6',   // peach
+    '#e6e8f8',   // periwinkle
+    '#f1f3d4',   // pistachio
+    '#f6e3dc',   // clay
+    '#dcf0f5'    // aqua
+  ];
+
+    /* postcard doodles: add your own, any 48x48 line drawing works */
+  const ART = [
+    '<circle cx="24" cy="13" r="6"/><circle cx="35" cy="21" r="6"/><circle cx="31" cy="33" r="6"/><circle cx="17" cy="33" r="6"/><circle cx="13" cy="21" r="6"/><circle cx="24" cy="24" r="4"/>',   // flower
+    '<circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/>',   // sun
+    '<path d="M30 6A17 17 0 1 0 42 32A14 14 0 0 1 30 6Z"/><path d="M38 8v6M35 11h6"/>',   // moon
+    '<path d="M8 40C8 18 24 8 42 8C42 26 32 40 8 40Z"/><path d="M8 40L30 18"/>',   // leaf
+    '<path d="M24 41C5 28 7 11 17 11C21 11 24 14 24 17C24 14 27 11 31 11C41 11 43 28 24 41Z"/>',   // heart
+    '<path d="M14 36H36A7 7 0 0 0 36 22A10 10 0 0 0 17 24A6 6 0 0 0 14 36Z"/>'   // cloud
+  ];
+
+    /* what's on the back of a postcard: add your own, one is picked for each card and never changes */
+  const FORTUNES = [
+    'Something small and good is on its way to you.',
+    'You will find the perfect snack today.',
+    'A friend is thinking of you right now.',
+    'Tomorrow is a good day to start something.',
+    'Your next idea will be a great one.',
+    'Drink some water. Stretch. You’re doing fine.',
+    'A nice surprise is hiding very close.',
+    'Someone will smile because of you today.',
+    'Take the long way home. It’s worth it.',
+    'Luck is walking towards you. Say hello.',
+    'You are exactly on time.',
+    'The next page is the nice one.'
+  ];
+
   const live = !!(SUPABASE_URL && SUPABASE_KEY);
   const board = document.getElementById('gbBoard');
   if (!board) return;
@@ -79,8 +123,10 @@
     const h = hash(n.name + n.at);
     const d = new Date(n.at);
     const li = el('li', 'gb-card' + (isNew ? ' new' : ''));
+    li.title = 'Click to flip';
     li.style.setProperty('--r', (((h % 61) - 30) / 10) + 'deg');
     li.style.setProperty('--y', ((h >> 3) % 22) + 'px');
+    li.style.setProperty('--card-bg', PALETTE[(h >> 6) % PALETTE.length]);
     li.dataset.id = n.id;
     const p = saved[n.id];
     if (p) { li.style.setProperty('--dx', p[0] + 'px'); li.style.setProperty('--dy', p[1] + 'px'); }
@@ -92,7 +138,20 @@
     const l2 = el('div', 'gb-line'); l2.append(el('small', '', n.from || 'somewhere lovely'));
     const side = el('div', 'gb-side'); side.append(stamp, l1, l2);
 
-    li.append(el('span', 'gb-pin'), el('div', 'gb-msg', n.text), pm, side);
+    const msg = el('div', 'gb-msg', n.text);
+    const art = el('span', 'gb-art'); art.setAttribute('aria-hidden', 'true');
+    art.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ART[(h >> 9) % ART.length] + '</svg>';
+    msg.append(art);
+
+    /* the back of the postcard */
+    const back = el('div', 'gb-back');
+    const bart = el('span', 'gb-back-art'); bart.setAttribute('aria-hidden', 'true');
+    bart.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + ART[(h >> 12) % ART.length] + '</svg>';
+    const btxt = el('div', 'gb-back-text');
+    btxt.append(el('small', '', 'for ' + n.name), el('p', '', FORTUNES[(h >> 4) % FORTUNES.length]));
+    back.append(bart, btxt);
+
+    li.append(el('span', 'gb-pin'), msg, pm, side, back);
     if (mine()[n.id]) {                              // a small x, only on cards you wrote in this browser
       const x = el('button', 'gb-x', '×');
       x.type = 'button';
@@ -104,12 +163,43 @@
     return li;
   }
 
+  /* cards past MAX_FLOW are taken out of the layout and scattered inside the board,
+     so the board never gets taller no matter how many postcards there are */
+  function scatter() {
+    if (!board.clientWidth) return;                 // page is hidden right now
+    const cards = board.querySelectorAll('.gb-card');
+    if (!cards.length) return;
+    const first = cards[0];
+    const cw = first.offsetWidth, ch = first.offsetHeight;
+    const maxL = Math.max(0, board.clientWidth - cw), maxT = Math.max(0, board.clientHeight - ch);
+    board.querySelectorAll('.gb-extra').forEach(function (li) {
+      const h = hash(String(li.dataset.id) + 'x');
+      li.style.width = cw + 'px';
+      li.style.left = (h % 1000) / 1000 * maxL + 'px';
+      li.style.top = ((h >> 10) % 1000) / 1000 * maxT + 'px';
+    });
+  }
+
   function render(all, newestId) {
     saved = loadPos();
     board.textContent = '';
     $('gbCount').textContent = all.length + (all.length === 1 ? ' postcard so far' : ' postcards so far');
     if (!all.length) { board.append(el('li', 'gb-empty', 'The board is empty. Be the first to pin a card.')); return; }
-    all.slice().sort(function (a, b) { return b.at - a.at; }).forEach(function (n) { board.append(card(n, n.id === newestId)); });
+    if (getComputedStyle(board).position === 'static') board.style.position = 'relative';
+    all.slice().sort(function (a, b) { return b.at - a.at; }).forEach(function (n, i) {
+      const li = card(n, n.id === newestId);
+      if (i < MAX_FLOW) {
+        li.style.position = 'relative';             // newest cards sit above the pile
+        li.style.zIndex = 2;
+      } else {
+        li.classList.add('gb-extra');               // the pile: stacked inside the board, adds no height
+        li.style.position = 'absolute';
+        li.style.zIndex = 1;
+        li.style.margin = '0';
+      }
+      board.append(li);
+    });
+    scatter();
     keepInside();
   }
 
@@ -126,7 +216,7 @@
   }
 
   /* ---------- drag the postcards around the board ---------- */
-  let topZ = 5, drag = null;
+  let topZ = 5, drag = null, justDragged = false;
 
   function getOff(li) { return [parseFloat(li.style.getPropertyValue('--dx')) || 0, parseFloat(li.style.getPropertyValue('--dy')) || 0]; }
 
@@ -159,6 +249,8 @@
     if (drag.active) {
       drag.li.classList.remove('dragging');
       const p = loadPos(); p[drag.li.dataset.id] = getOff(drag.li); savePos(p);
+      justDragged = true;                           // so letting go of a drag doesn't also flip the card
+      setTimeout(function () { justDragged = false; }, 0);
     }
     drag = null;
   }
@@ -187,8 +279,31 @@
   board.addEventListener('touchmove', function (e) { if (drag && drag.active) e.preventDefault(); }, { passive: false });
   board.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
+    /* ---------- flip a postcard over ---------- */
+  function flip(li) {
+    if (li.classList.contains('flipping')) return;
+    if (!li.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { li.classList.toggle('flipped'); return; }
+    li.classList.add('flipping');
+    const a = li.animate([{ rotate: 'y 0deg' }, { rotate: 'y 90deg' }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+    a.onfinish = function () {
+      li.classList.toggle('flipped');                // swap front and back while the card is edge-on
+      const b = li.animate([{ rotate: 'y -90deg' }, { rotate: 'y 0deg' }], { duration: 220, easing: 'ease-out' });
+      a.cancel();
+      b.onfinish = function () { li.classList.remove('flipping'); };
+    };
+  }
+
+  board.addEventListener('click', function (e) {
+    if (justDragged || e.target.closest('.gb-x')) return;
+    const li = e.target.closest('.gb-card');
+    if (li) flip(li);
+  });
+
   let rt;
-  addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(keepInside, 150); });
+  addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { scatter(); keepInside(); }, 150); });
+
+  /* when the board goes from hidden to visible (phone tabs), lay the pile out again */
+  if (window.ResizeObserver) new ResizeObserver(function () { scatter(); keepInside(); }).observe(board);
 
   /* ---------- the form ---------- */
   const msg = $('gbMessage'), status = $('gbStatus'), go = $('gbSend'), form = $('gbForm');
