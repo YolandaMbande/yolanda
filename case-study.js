@@ -118,7 +118,7 @@
         tagline: 'A clearer way to manage group savings.',
         role: 'Product design & development',
         stack: 'Next.js, React, TypeScript, Tailwind CSS, Recharts, Lucide',
-        live: 'https://stokvel-manager.vercel.app/',
+        live: 'http://192.168.0.9:3000/',
         code: 'https://github.com/YolandaMbande/stokvel-manager',
         sections: [
           {
