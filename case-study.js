@@ -74,34 +74,102 @@
       ]
     },
 
-    'stokvel-manager': {
-      desc: 'A browser-based tool for the person who runs a stokvel. It shows who has paid this month, who is late, and whose turn it is to receive the pot, and it sends WhatsApp reminders in one tap.',
-      tagline: 'Everyone paid? Whose turn is it?',
-      role: 'Product design & development',
-      stack: 'HTML5, CSS3, JavaScript, Local Storage, Figma',
-      live: 'https://stokvel-manager.vercel.app/',
-      code: 'https://github.com/YolandaMbande/stokvel-manager',
-      sections: [
-        { h: 'Overview', p: 'Stokvel Manager is a mobile-first web app for running a monthly savings circle. Every member pays a fixed amount each month, and the whole pot goes to one member in turn. The organiser sets up the group once, then records payments and sees the month at a glance.' },
-        { h: 'The problem', p: 'The person running a stokvel usually holds everything in their head, a notebook or a chat thread: who paid, who paid half, who is late, and whose month it is. I wanted to design a tool that answers those questions on one screen, for one organiser, without members needing accounts.' },
-        { h: 'What I did', p: 'I designed the four main screens in Figma first, covering the home overview, contributions, payout order and member detail, then built the app in plain HTML, CSS and JavaScript. It handles group setup, full and part payments, automatic late detection from the due day, a rotating payout order, and a payout-sent toggle. Everything is saved in the browser, and a sample group lets anyone try it with one tap.' },
-        { h: 'Decisions', p: 'Every status is written as a word as well as a colour, so a late payment is never shown by red alone. Part payments are supported because members do not always pay in full. The payout order has its own screen because it is the thing groups argue about. Reminders open WhatsApp with the message already written, because that is where the group already is.' }
-      ],
-      highlights: [
-        'Designed the screens in Figma before building them',
-        'Built group setup with a custom payout order and due day',
-        'Tracked full and part payments with automatic late detection',
-        'Created a rotating payout schedule with received, this month and upcoming states',
-        'Added pre-written WhatsApp reminders',
-        'Included a one-tap sample group so the app can be tried instantly'
-      ],
-      images: [
-        { src: 'images/stokvel-home.jpg', alt: 'Stokvel Manager home screen showing the monthly pot, progress and members who still owe', caption: 'The home screen: the pot, this month\'s payout and who still owes.' },
-        { src: 'images/ubuntu_savers_showcase.gif', alt: 'List of all members with paid, late and part paid labels', caption: 'Every member and their status for the month.' },
-        { src: 'images/stokvel-02.jpg', alt: 'Payout order across the cycle with the current month highlighted', caption: 'The full payout rotation.' },
-        { src: 'images/stokvel-home.jpg', alt: 'One member\'s last five months with reminder and mark as paid buttons', caption: 'Member detail: history, reminder and mark as paid.' }
-      ]
-    },
+    'datum': {
+        desc: 'A South African data intelligence platform developed through AI-assisted development, using detailed prompting to turn a product concept into a deployed web application.',
+        tagline: 'South Africa, in perspective.',
+        role: 'AI-assisted application development & prompt engineering',
+        stack: 'AI-assisted development, Prompt Engineering, React, JavaScript, REST APIs, HTML5, CSS3, Replit',
+        live: 'https://datum-south-africa-data-intelligence--yolandambande60.replit.app/',
+        sections: [
+          {
+            h: 'Overview',
+            p: 'DATUM is a South African data intelligence platform designed to bring economic, population and social statistics into one interactive experience. The project explores how AI-assisted development can be used to take an idea from an initial concept to a deployed application.'
+          },
+          {
+            h: 'The concept',
+            p: 'The idea was to create a platform that makes South African data easier to explore and understand. Rather than approaching the project through traditional step-by-step development, I wanted to explore how far a clearly defined product vision, detailed requirements and structured prompting could take an application.'
+          },
+          {
+            h: 'What I did',
+            p: 'I developed the project concept and translated it into a detailed prompt covering the applications purpose, structure, visual direction, functionality, technical requirements and data sources. Using Replits AI development environment, I guided the generation of the application from that specification, refining the requirements to produce a complete deployed experience.'
+          },
+          {
+            h: 'Approach',
+            p: 'The focus was on communicating a product vision clearly enough for an AI development tool to interpret and implement. This involved defining the user experience, outlining individual application sections, specifying the desired design language and establishing functional and data requirements. The project demonstrates an alternative development workflow in which technical direction and effective prompting play an important role in bringing an idea to life.'
+          }
+        ],
+        highlights: [
+          'Translated an initial product idea into a detailed application specification',
+          'Used structured prompting to guide AI-assisted application development',
+          'Defined the interface, navigation, features and technical requirements',
+          'Directed AI-generated implementation through clear functional requirements',
+          'Used Replit to generate and deploy the application',
+          'Explored AI as a practical tool for accelerating software development'
+        ],
+        images: [
+          { src: 'images/datum-main.png', alt: 'DATUM overview dashboard', caption: 'The finished platform, bringing South African data into one dashboard.' },
+          { src: 'images/datum-economy.png', alt: 'DATUM economy dashboard', caption: 'An economic data section developed from the original product specification.' },
+          { src: 'images/datum-society.png', alt: 'DATUM people and society dashboard', caption: 'Exploring population and social statistics.' },
+          { src: 'images/datum-explorer.png', alt: 'DATUM data explorer', caption: 'The data exploration interface.' }
+        ]
+      },
+      'stokvel-manager': {
+        desc: 'A stokvel management platform for tracking member contributions, payment statuses and monthly payout rotations.',
+        tagline: 'A clearer way to manage group savings.',
+        role: 'Product design & development',
+        stack: 'Next.js, React, TypeScript, Tailwind CSS, Recharts, Lucide',
+        live: 'http://192.168.0.9:3000/',
+        code: 'https://github.com/YolandaMbande/stokvel-manager',
+        sections: [
+          {
+            h: 'Overview',
+            p: 'Stokvel Manager is a web application designed to help organisers manage the day-to-day running of a stokvel. It brings member information, monthly contributions and payout schedules into one place, giving organisers a clearer view of their group’s finances and payment activity.'
+          },
+          {
+            h: 'The problem',
+            p: 'Managing a stokvel involves keeping track of multiple members, their monthly contributions, outstanding payments and payout positions. When this information is spread across notebooks, spreadsheets and messaging groups, it becomes harder to keep everything organised. I wanted to bring these activities together in one straightforward management interface.'
+          },
+          {
+            h: 'What I did',
+            p: 'I designed and developed a dashboard with four main areas: an overview of the group, contribution tracking, payout order and member management. The dashboard summarises the monthly pot, collected contributions and outstanding balances. Organisers can add members, record payments, search the member list, export contribution records and send payment reminders through WhatsApp.'
+          },
+          {
+            h: 'Decisions',
+            p: 'I kept the navigation centred around the four main tasks an organiser needs to perform, rather than introducing a complicated menu structure. Contribution statuses are displayed as labels alongside their colours, making payment progress easier to understand. The payout order has its own dedicated view, while the overview brings the most important monthly figures together without requiring the organiser to navigate between screens.'
+          }
+        ],
+        highlights: [
+          'Designed a central dashboard for viewing the group’s monthly activity',
+          'Built member management with contribution and payout information',
+          'Added full and partial contribution recording',
+          'Created a payout rotation view for tracking payment order',
+          'Added WhatsApp payment reminders',
+          'Included CSV export for contribution records',
+          'Designed an island navigation to keep the main sections accessible'
+        ],
+        images: [
+          {
+            src: 'images/stokvel-home.png',
+            alt: 'Stokvel Manager dashboard showing monthly contributions and group activity',
+            caption: 'The dashboard brings the group’s monthly activity and contribution progress together.'
+          },
+          {
+            src: 'images/ubuntu_savers_showcase.png',
+            alt: 'Stokvel Manager member list showing contribution statuses',
+            caption: 'Member contributions and payment statuses at a glance.'
+          },
+          {
+            src: 'images/stokvel-02.png',
+            alt: 'Stokvel Manager payout rotation showing the order of members',
+            caption: 'The payout rotation and upcoming recipients.'
+          },
+          {
+            src: 'images/stokvel-members.png',
+            alt: 'Stokvel Manager member management screen',
+            caption: 'Managing member information and keeping track of contributions.'
+          }
+        ]
+      },
 
     'block-jewel': {
       desc: 'A colourful browser-based block puzzle game where players place shapes on an 8×8 grid, clear rows and columns, build combos and beat their high scores.',
@@ -125,7 +193,7 @@
         'Configured the game as an installable Progressive Web App'
       ],
       images: [
-        { src: 'images/block-jewel-main.png', alt: 'Block Jewel game board', caption: 'The Block Jewel puzzle board.' },
+        { src: 'images/block-jewel-study.png', alt: 'Block Jewel game board', caption: 'The Block Jewel puzzle board.' },
         
       ]
     },

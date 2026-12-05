@@ -509,12 +509,16 @@ document.querySelectorAll('a[href="#work"]:not(.tab), a[href="#contact"]:not(.ta
   const body = list.closest('.about-body');
   const workPage = document.getElementById('work-page');
 
+  const TILT = 1;   // 1 = the full kite swing, 0.5 = calmer, 0 = no tilt (it still follows the cursor)
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // people who turned motion off get no swinging
+
   const pv = document.createElement('div');
   pv.className = 'preview';
   pv.setAttribute('aria-hidden', 'true');
-  pv.innerHTML = '<div class="pv-fallback"></div><img alt="">';
+  pv.innerHTML = '<div class="pv-fallback"></div><img alt=""><video muted loop playsinline preload="auto"></video>';
   document.body.appendChild(pv);
   const img = pv.querySelector('img');
+  const vid = pv.querySelector('video');
   const fb = pv.querySelector('.pv-fallback');
 
   let active = null, shown = false, raf = 0;
@@ -522,6 +526,8 @@ document.querySelectorAll('a[href="#work"]:not(.tab), a[href="#contact"]:not(.ta
 
   img.onerror = function () { img.style.display = 'none'; };   // no image yet: the name shows instead
   img.onload = function () { img.style.display = 'block'; };
+  vid.onerror = function () { vid.style.display = 'none'; };
+  vid.onloadeddata = function () { vid.style.display = 'block'; };
 
   /* The image floats like a kite on a string: it swings after the cursor with a little
      overshoot, leans, bends and flutters in the direction you move, then settles. */
@@ -542,10 +548,10 @@ document.querySelectorAll('a[href="#work"]:not(.tab), a[href="#contact"]:not(.ta
     const clamp = function (v, m) { return Math.max(-m, Math.min(m, v)); };
 
     const flutter = still ? 0 : Math.sin(t / 130) * Math.min(3.5, speed * 0.3);   // wind flutter while moving
-    const rotZ = still ? 0 : clamp(lagX * 0.16, 26) + flutter;   // leans the way it is travelling
-    const rotY = still ? 0 : clamp(lagX * 0.22, 30);             // turns into the wind
-    const rotX = still ? 0 : clamp(-lagY * 0.18, 22);
-    const bend = still ? 0 : clamp(-lagX * 0.1, 14);             // curves along the direction of travel
+    const rotZ = still ? 0 : (clamp(lagX * 0.16, 26) + flutter) * TILT;   // leans the way it is travelling
+    const rotY = still ? 0 : clamp(lagX * 0.22, 30) * TILT;               // turns into the wind
+    const rotX = still ? 0 : clamp(-lagY * 0.18, 22) * TILT;
+    const bend = still ? 0 : clamp(-lagX * 0.1, 14) * TILT;               // curves along the direction of travel
 
     appear += ((shown ? 1 : 0) - appear) * 0.18;
     const size = (0.9 + 0.1 * appear) * (1 - Math.min(0.06, speed * 0.003));   // slightly squashed at speed
@@ -559,15 +565,42 @@ document.querySelectorAll('a[href="#work"]:not(.tab), a[href="#contact"]:not(.ta
     raf = (shown || appear > 0.01) ? requestAnimationFrame(frame) : 0;
   }
 
-  function hide() { active = null; shown = false; pv.classList.remove('show'); }
+  function hide() { active = null; shown = false; pv.classList.remove('show'); vid.pause(); }
 
-  function setActive(a) {
+   function setActive(a) {
     if (a === active) return;
     if (!a) { hide(); return; }
     active = a;
+    pv.classList.toggle('phone', a.dataset.shape === 'phone');   // phone-shaped preview for projects marked data-shape="phone"
     fb.textContent = a.querySelector('strong').textContent;
-    img.style.display = 'none';
-    if (a.dataset.preview) img.src = a.dataset.preview;
+
+    /* data-preview = image or video file; data-focus = which part of it to show; data-zoom = zoom in on that part */
+    const src = a.dataset.preview || '';
+    const focus = a.dataset.focus || 'center';
+    const zoom = a.dataset.zoom || '1';
+    const isVideo = /\.(mp4|webm|mov)(\?|#|$)/i.test(src);
+    const media = isVideo ? vid : img;
+    const other = isVideo ? img : vid;
+
+    other.style.display = 'none';
+    if (!isVideo) vid.pause();
+    media.style.display = 'none';
+    media.style.objectPosition = focus;
+    media.style.transformOrigin = focus;
+    media.style.transform = 'scale(' + zoom + ')';
+
+    if (src) {
+      if (isVideo) {
+        if (vid.getAttribute('src') !== src) vid.setAttribute('src', src);
+        try { vid.currentTime = 0; } catch (err) {}
+        if (vid.readyState >= 2) vid.style.display = 'block';   // already loaded from the last hover
+        const p = vid.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        img.src = src;
+      }
+    }
+
     if (!shown) {
       x = mx; y = my; vx = vy = 0; appear = 0; shown = true;   // starts at the cursor, no fly-in
       pv.classList.add('show');
@@ -585,6 +618,7 @@ document.querySelectorAll('a[href="#work"]:not(.tab), a[href="#contact"]:not(.ta
     setActive(el && el.closest('.project'));
   });
 })();
+
 /* CONTACT: copy the email address, and send the form through the visitor's email app */
 (function () {
   const emailLink = document.getElementById('emailLink');
